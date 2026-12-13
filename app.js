@@ -300,6 +300,7 @@
     { f: 'respiratory-disorders.pdf', t: 'Respiratory Disorders', d: '40 respiratory disorders: assessment and nursing care for clinicals, exit exams and NCLEX-RN.', p: 195, z: '1.6 MB' },
     { f: 'gastrointestinal-guide.pdf', t: 'Gastrointestinal Master Guide', d: '40 common GI disorders with 205 case-based MCQs. Medical-surgical nursing.', p: 150, z: '2.1 MB' },
     { f: 'genitourinary-disorders.pdf', t: 'Genitourinary Tract Disorders', d: 'Comprehensive nursing guide to genitourinary disorders, NCLEX focus.', p: 136, z: '7.7 MB' },
+    { f: 'nclex-gold.pdf', t: 'NCLEX Gold Tips', d: 'Comprehensive nursing short and memorizable golden tips, NCLEX focus.', p: 136, z: '1.97 MB' },
     { f: 'mental-health-disorders.pdf', t: 'Mental Health Nursing', d: '40 psychiatric disorders made easy, with NCLEX and DSM-5 focus.', p: 326, z: '0.9 MB' },
     { f: 'fundamentals-of-nursing.pdf', t: 'Fundamentals of Nursing', d: 'Complete unit-by-unit NCLEX-RN guide to the fundamentals.', p: 108, z: '1.2 MB' }
   ];
