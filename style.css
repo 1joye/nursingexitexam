@@ -37,7 +37,7 @@ p{margin:0 0 1em}
 
 .sec{margin:34px 0}
 .years{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media (min-width:640px){.years{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:640px){.years{grid-template-columns:repeat(3,1fr)}}
 .year{display:block;width:100%;text-align:left;font:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
 .year:hover{border-color:var(--green)}
 .year b{display:block;font:700 2rem var(--serif);color:var(--green)}
