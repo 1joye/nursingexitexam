@@ -51,6 +51,7 @@
 
   /* ---------- question card ---------- */
   function badge(q) {
+    return '';
     if (!q.k) return '';
     if (/^Reviewed/.test(q.k)) return '<span class="badge rev">Reviewed · key kept</span>';
     if (/^Corrected text/.test(q.k) || (/^Corrected/.test(q.k) && !/booklet key/.test(q.k))) return '<span class="badge fix">Text corrected</span>';
@@ -67,17 +68,13 @@
       return `<button class="${c}" data-n="${q.n}" data-k="${k}" ${reveal || o.locked ? 'disabled' : ''}><span class="k">${k}</span><span>${esc(t)}</span></button>`;
     }).join('');
     let extra = '';
-    if (!q.q) extra += `<div class="note">The question text is missing in the source file. Options are shown as printed.</div>`;
     if (reveal) {
       const right = picked && picked === q.a;
       extra += `<div class="ans"><b>${picked ? (right ? '✓ Correct. ' : '✗ Not quite. ') : ''}Answer: ${esc(q.a || '—')}</b>${q.a ? '' : ' (not confirmed)'}${q.c ? `<p>${esc(q.c)}</p>` : ''}${q.e ? `<p style="margin:6px 0 0">${esc(q.e)}</p>` : ''}</div>`;
       if (q.w.length) extra += `<div class="why"><b>Why the other choices are wrong</b><ul>${q.w.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
-      if (q.k) extra += `<div class="note"><b>Key note:</b> ${esc(q.k)}</div>`;
-    } else if (q.c) {
-      extra += `<div class="note">The source file did not print the correct option.</div>`;
     }
     if (o.locked && !reveal) extra += gate('Your ' + CFG.free + ' free questions are used');
-    const lab = `Q${q.n} · ${lbl(q.y)}${q.s ? ' · ' + q.s : ''} · original #${q.o}`;
+    const lab = `Q${q.n} · ${lbl(q.y)}${q.s ? ' · ' + q.s : ''}`;
     return `<article class="q" style="--acc:${ACC[q.y]}"><div class="meta">${esc(lab)}${reveal ? badge(q) : ''}</div><div class="stem">${esc(q.q || 'Question text missing')}</div>${opts}${extra}</article>`;
   }
 
@@ -105,7 +102,7 @@
   const gmsg = (t) => document.querySelectorAll('.gmsg').forEach((m) => (m.textContent = t));
   /* Honor-system unlock: the visitor must open the YouTube subscribe page and spend a few seconds there.
      No sign-in, so the subscription itself cannot be verified. */
-  const MIN_AWAY = 13000;
+  const MIN_AWAY = 6000;
   document.addEventListener('click', (e) => {
     if (!e.target.closest('[data-act="sub"]')) return;
     G.pend = Date.now(); G.left = false; saveG();
@@ -317,7 +314,7 @@
 
   /* ---------- reading material ---------- */
   const MATERIALS = [
-    { f: 'EHPLE 2025.pdf', t: 'EHPLE Nursing Practice Test 2025', d: 'All 200 EHPLE questions with answers and every wrong choice explained. Corrected edition.', p: 101, z: '0.4 MB', free: true },
+    { f: 'ehple-nursing-practice-test-2025.pdf', t: 'EHPLE Nursing Practice Test 2025', d: 'All 200 EHPLE questions with answers and every wrong choice explained. Corrected edition.', p: 101, z: '0.4 MB', free: true },
     { f: 'cardiovascular-disorders.pdf', t: 'Cardiovascular Disorders', d: '40 common cardiovascular disorders, NCLEX nursing guide.', p: 201, z: '1.6 MB' },
     { f: 'respiratory-disorders.pdf', t: 'Respiratory Disorders', d: '40 respiratory disorders: assessment and nursing care for clinicals, exit exams and NCLEX-RN.', p: 195, z: '1.6 MB' },
     { f: 'gastrointestinal-guide.pdf', t: 'Gastrointestinal Master Guide', d: '40 common GI disorders with 205 case-based MCQs. Medical-surgical nursing.', p: 150, z: '2.1 MB' },
