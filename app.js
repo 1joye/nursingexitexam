@@ -73,6 +73,7 @@
       extra += `<div class="ans"><b>${picked ? (right ? '✓ Correct. ' : '✗ Not quite. ') : ''}Answer: ${esc(q.a || '—')}</b>${q.a ? '' : ' (not confirmed)'}${q.c ? `<p>${esc(q.c)}</p>` : ''}${q.e ? `<p style="margin:6px 0 0">${esc(q.e)}</p>` : ''}</div>`;
       if (q.w.length) extra += `<div class="why"><b>Why the other choices are wrong</b><ul>${q.w.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
     }
+    if (reveal && window.NEH_CONFIG && window.NEH_CONFIG.aiUrl) extra += `<p class="ai-row"><button type="button" class="btn ghost ai-ask" data-ai="${q.n}">Ask AI about this question</button></p>`;
     if (o.locked && !reveal) extra += gate('Your ' + CFG.free + ' free questions are used');
     const lab = `Q${q.n} · ${lbl(q.y)}${q.s ? ' · ' + q.s : ''}`;
     return `<article class="q" style="--acc:${ACC[q.y]}"><div class="meta">${esc(lab)}${reveal ? badge(q) : ''}</div><div class="stem">${esc(q.q || 'Question text missing')}</div>${opts}${extra}</article>`;
@@ -226,13 +227,13 @@
     if (!G.sub) { app.innerHTML = `<section class="hero panel"><h1>Timed mock exam</h1><p class="lede">Full-length mock exams are for subscribers.</p></section><div style="margin-top:16px">${gate('Subscribe to unlock mock exams')}</div>`; return; }
     if (!M) {
       app.innerHTML = `<section class="hero panel"><h1>Timed mock exam</h1>
-        <p class="lede">Random questions from all exams, the EHPLE 2025 practice test and the COC licensure exams. Answers and explanations stay hidden until you submit. You get about one minute per question.</p>
+        <p class="lede">Random questions from all exams, the EHPLE 2025 practice test and the COC licensure exams. Answers and explanations stay hidden until you submit. You get 14 seconds per question.</p>
         <div class="row"><label for="cnt">Questions</label><select id="cnt"><option>25</option><option selected>50</option><option>100</option></select>
         <button class="btn light" id="go">Start exam</button></div></section>`;
       $('#go').onclick = () => {
         const n = +$('#cnt').value;
         const pool = QUESTIONS.filter(usable).sort(() => Math.random() - 0.5).slice(0, n);
-        M = { list: pool, i: 0, ans: {}, end: Date.now() + n * 60000, done: false };
+        M = { list: pool, i: 0, ans: {}, end: Date.now() + n * 14000, done: false };
         M.t = setInterval(tick, 1000);
         render();
       };
