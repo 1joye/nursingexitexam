@@ -103,7 +103,7 @@
   const gmsg = (t) => document.querySelectorAll('.gmsg').forEach((m) => (m.textContent = t));
   /* Honor-system unlock: the visitor must open the YouTube subscribe page and spend a few seconds there.
      No sign-in, so the subscription itself cannot be verified. */
-  const MIN_AWAY = 14000;
+  const MIN_AWAY = 16000;
   document.addEventListener('click', (e) => {
     if (!e.target.closest('[data-act="sub"]')) return;
     G.pend = Date.now(); G.left = false; saveG();
