@@ -126,7 +126,7 @@
     const sq = pool.find((x) => x.y === 2018 && x.opts.length === 4 && x.q.length < 130) || pool[0];
     const shown = allTopics ? TOPICS : TOPICS.slice(0, 8);
     const feats = [
-      ['✅', 'Department EHPLE practice tests', 'See why the right answer is right and why each wrong choice is wrong.'],
+      ['✅', 'EHPLE practice tests', 'See why the right answer is right and why each wrong choice is wrong.'],
       ['📝', 'Real exit exam questions', `${N} questions from the 2015 to 2018 exit exams, the EHPLE 2025 practice test and the COC licensure exams.`],
       ['⏱️', 'Timed mock exams', 'Practise under exam conditions with 25, 50 or 100 random questions.'],
       ['📚', 'Study guides', `${MATERIALS.length} PDF guides on cardiovascular, respiratory, GI, mental health and more.`],
@@ -317,10 +317,10 @@
 
   /* ---------- reading material ---------- */
   const MATERIALS = [
-    { f: 'Common Eye Disorders.pdf', t: 'Common Eye Disorders, NCLEX Study Guide', d: '14 Common Eye Disorders, NCLEX Study Guide.', p: 94, z: '3 MB' },
+    { f: 'Common Eye Disorders.pdf', t: 'Common Eye Disorders', d: '14 Common Eye Disorders, NCLEX Study Guide.', p: 94, z: '3 MB' },
     { f: 'cardiovascular-disorders.pdf', t: 'Cardiovascular Disorders', d: '40 common cardiovascular disorders, NCLEX nursing guide.', p: 201, z: '1.6 MB' },
     { f: 'respiratory-disorders.pdf', t: 'Respiratory Disorders', d: '40 respiratory disorders: assessment and nursing care for clinicals, exit exams and NCLEX-RN.', p: 195, z: '1.6 MB' },
-    { f: 'gastrointestinal-guide.pdf', t: 'Gastrointestinal Master Guide', d: '40 common GI disorders with 205 case-based MCQs. Medical-surgical nursing.', p: 150, z: '2.1 MB' },
+    { f: 'gastrointestinal-guide.pdf', t: 'Gastrointestinal Disorders', d: '40 common GI disorders with 205 case-based MCQs. Medical-surgical nursing.', p: 150, z: '2.1 MB' },
     { f: 'genitourinary-disorders.pdf', t: 'Genitourinary Tract Disorders', d: 'Comprehensive nursing guide to genitourinary disorders, NCLEX focus.', p: 136, z: '7.7 MB' },
     { f: 'nclex-gold.pdf', t: 'NCLEX Gold Tips', d: 'Comprehensive nursing short and memorizable golden tips, NCLEX focus.', p: 136, z: '1.97 MB' },
     { f: 'mental-health-disorders.pdf', t: 'Mental Health Nursing', d: '40 psychiatric disorders made easy, with NCLEX and DSM-5 focus.', p: 326, z: '0.9 MB' },
