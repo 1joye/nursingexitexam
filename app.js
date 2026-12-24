@@ -126,7 +126,7 @@
     const sq = pool.find((x) => x.y === 2018 && x.opts.length === 4 && x.q.length < 130) || pool[0];
     const shown = allTopics ? TOPICS : TOPICS.slice(0, 8);
     const feats = [
-      ['✅', 'EHPLE practice tests', 'See why the right answer is right and why each wrong choice is wrong.'],
+      ['✅', 'Department EHPLE practice tests', 'See why the right answer is right and why each wrong choice is wrong.'],
       ['📝', 'Real exit exam questions', `${N} questions from the 2015 to 2018 exit exams, the EHPLE 2025 practice test and the COC licensure exams.`],
       ['⏱️', 'Timed mock exams', 'Practise under exam conditions with 25, 50 or 100 random questions.'],
       ['📚', 'Study guides', `${MATERIALS.length} PDF guides on cardiovascular, respiratory, GI, mental health and more.`],
@@ -146,10 +146,10 @@
       </div></section>
       <section class="lp-stats"><div><b>${N}</b><span>questions</span></div><div><b>${YEARS.length}</b><span>exam sets</span></div><div><b>${TOPICS.length}</b><span>EHPLE topics</span></div><div><b>${MATERIALS.length}</b><span>study guides</span></div></section>
       <section class="lp-sec"><h2>Everything you need to prepare</h2><div class="feats">${feats.map(([i, t, d]) => `<div class="feat"><span class="fi">${i}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></section>
-      <section class="lp-sec"><h2>Choose an exam</h2><div class="years">${YEARS.map((y) => {
+      ${[['Comprehensive Nursing', YEARS.filter((y) => !DEPT[y])], ['Other departments', YEARS.filter((y) => DEPT[y])]].map(([h, ys]) => `<section class="lp-sec"><h2>${h}</h2><div class="years">${ys.map((y) => {
         const qs = QUESTIONS.filter((x) => x.y === y), d = qs.filter((x) => S.a[x.n]), c = d.filter((x) => S.a[x.n].ok).length;
         return `<a class="year" href="#/practice/${yKey(y)}" style="--acc:${ACC[y]}">${ring(pct(d.length, qs.length), 52, ACC[y])}<b class="${y === 2025 || y === 'COC' || DEPT[y] ? 'long' : ''}">${lbl(y)}</b><span>${qs.length} questions</span><small>${d.length ? d.length + ' answered · ' + pct(c, d.length) + '% correct' : 'Not started'}</small></a>`;
-      }).join('')}</div></section>
+      }).join('')}</div></section>`).join('')}
       <section class="lp-sec"><h2>EHPLE 2025 by topic</h2><div class="topics">${shown.map((t) => {
         const i = tIdx(t), qs = QUESTIONS.filter((x) => x.y === 2025 && x.s === t), d = qs.filter((x) => S.a[x.n]).length;
         return `<a class="topic" href="#/practice/t${i}"><span class="ti">${icon(t)}</span><span class="tn">${esc(t)}</span><small>${qs.length} questions${d ? ' · ' + d + ' done' : ''}</small><div class="bar"><i style="width:${pct(d, qs.length)}%"></i></div></a>`;
@@ -317,10 +317,10 @@
 
   /* ---------- reading material ---------- */
   const MATERIALS = [
-    { f: 'Common Eye Disorders.pdf', t: 'Common Eye Disorders', d: '14 Common Eye Disorders, NCLEX Study Guide.', p: 94, z: '3 MB' },
+    { f: 'Common Eye Disorders.pdf', t: 'Common Eye Disorders', d: 'Common Eye Disorders, NCLEX Focus.', p: 94, z: '3 MB' },
     { f: 'cardiovascular-disorders.pdf', t: 'Cardiovascular Disorders', d: '40 common cardiovascular disorders, NCLEX nursing guide.', p: 201, z: '1.6 MB' },
     { f: 'respiratory-disorders.pdf', t: 'Respiratory Disorders', d: '40 respiratory disorders: assessment and nursing care for clinicals, exit exams and NCLEX-RN.', p: 195, z: '1.6 MB' },
-    { f: 'gastrointestinal-guide.pdf', t: 'Gastrointestinal Disorders', d: '40 common GI disorders with 205 case-based MCQs. Medical-surgical nursing.', p: 150, z: '2.1 MB' },
+    { f: 'gastrointestinal-guide.pdf', t: 'Gastrointestinal Master Guide', d: '40 common GI disorders with 205 case-based MCQs. Medical-surgical nursing.', p: 150, z: '2.1 MB' },
     { f: 'genitourinary-disorders.pdf', t: 'Genitourinary Tract Disorders', d: 'Comprehensive nursing guide to genitourinary disorders, NCLEX focus.', p: 136, z: '7.7 MB' },
     { f: 'nclex-gold.pdf', t: 'NCLEX Gold Tips', d: 'Comprehensive nursing short and memorizable golden tips, NCLEX focus.', p: 136, z: '1.97 MB' },
     { f: 'mental-health-disorders.pdf', t: 'Mental Health Nursing', d: '40 psychiatric disorders made easy, with NCLEX and DSM-5 focus.', p: 326, z: '0.9 MB' },
