@@ -492,3 +492,23 @@ html body .top nav a.on:hover{background:var(--brand)}
 @media (min-width:760px) and (max-width:899px){.top nav a i{display:none}.top .brand{font-size:1.05rem}html body .top nav a{padding:8px 9px;font-size:.9rem}}
 .theme-btn:hover{box-shadow:0 0 18px rgba(255,209,102,.7)}
 @media (prefers-reduced-motion:reduce){html body .top{animation:none}html body .top nav a:hover{transform:none}}
+
+/* ===== v8: custom pop-up ===== */
+button,a{-webkit-tap-highlight-color:transparent}
+dialog.ask{--brand:var(--green);box-sizing:border-box;width:min(360px,calc(100% - 32px));margin:auto;padding:28px 22px 22px;border:1px solid var(--brand);border-top:6px solid var(--brand);border-radius:24px;background:#fff;color:#14231d;text-align:center;box-shadow:0 30px 60px -18px rgba(0,0,0,.6),0 0 34px -10px var(--brand);animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+dialog.ask.danger{--brand:#d93025}
+dialog.ask::backdrop{background:rgba(4,30,22,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ask-ic{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:rgba(127,127,127,.12);box-shadow:0 0 0 8px rgba(127,127,127,.07),0 10px 22px -8px var(--brand)}
+.ask h3{margin:0 0 6px;font-size:1.3rem}
+.ask p{margin:0 0 22px;line-height:1.5;opacity:.8}
+.ask-row{display:flex;gap:12px}
+.ask-row button{flex:1;padding:13px 8px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.ask-no{background:transparent;color:inherit;border:1px solid rgba(127,127,127,.45)}
+.ask-yes{border:0;color:#fff;background:linear-gradient(135deg,#0f766e,#0a4f39);box-shadow:0 10px 20px -8px var(--brand)}
+.danger .ask-yes{background:linear-gradient(135deg,#ea4335,#a50e0e)}
+.ask-row button:hover{transform:translateY(-3px);box-shadow:0 14px 24px -10px var(--brand)}
+.ask-row button:active{transform:scale(.96)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.88)}}
+:root[data-theme="dark"] dialog.ask{background:#13221c;color:#eef6f2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) dialog.ask{background:#13221c;color:#eef6f2}}
+@media (prefers-reduced-motion:reduce){dialog.ask{animation:none}.ask-row button:hover{transform:none}}
