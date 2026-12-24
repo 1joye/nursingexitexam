@@ -103,7 +103,7 @@
   const gmsg = (t) => document.querySelectorAll('.gmsg').forEach((m) => (m.textContent = t));
   /* Honor-system unlock: the visitor must open the YouTube subscribe page and spend a few seconds there.
      No sign-in, so the subscription itself cannot be verified. */
-  const MIN_AWAY = 16000;
+  const MIN_AWAY = 14000;
   document.addEventListener('click', (e) => {
     if (!e.target.closest('[data-act="sub"]')) return;
     G.pend = Date.now(); G.left = false; saveG();
@@ -254,7 +254,7 @@
       <p style="margin-top:16px"><button class="chip" id="fin2">Submit now</button></p>`;
     $('#prev').onclick = () => { M.i--; render(); };
     if ($('#next')) $('#next').onclick = () => { M.i++; render(); };
-    const fin = () => { const left = M.list.length - Object.keys(M.ans).length; if (!left || confirm(left + ' question(s) unanswered. Submit anyway?')) finish(); };
+    const fin = () => { const left = M.list.length - Object.keys(M.ans).length; if (!left) return finish(); const run = M; ask({ icon: '📝', title: 'Submit your exam?', text: left + ' question(s) unanswered.', ok: 'Submit anyway', cancel: 'Keep working' }, () => { if (M === run && !M.done) finish(); }); };
     if ($('#fin')) $('#fin').onclick = fin;
     $('#fin2').onclick = fin;
     $('#grid').onclick = (e) => { const b = e.target.closest('button'); if (b) { M.i = +b.dataset.i; render(); } };
@@ -309,13 +309,13 @@
       <section class="sec"><h2>EHPLE topics</h2><p style="color:var(--muted);margin-top:-4px">Bar shows how much you have answered. The figure is your score in that topic.</p>${trows}</section>
       <section class="sec"><h2>COC licensure parts</h2><p style="color:var(--muted);margin-top:-4px">Bar shows how much you have answered. The figure is your score in that part.</p>${crows}</section>
       <p><button class="btn ghost" id="reset">Reset progress</button></p>`;
-    $('#reset').onclick = () => { if (confirm('Erase all answers and bookmarks on this device?')) { S = { a: {}, m: [] }; save(); P = null; render(); } };
+    $('#reset').onclick = () => ask({ icon: '🗑️', title: 'Reset progress?', text: 'Erase all answers and bookmarks on this device? This cannot be undone.', ok: 'Yes, erase', cancel: 'Cancel', danger: true }, () => { S = { a: {}, m: [] }; save(); P = null; render(); });
   }
 
 
   /* ---------- reading material ---------- */
   const MATERIALS = [
-    { f: 'Common Eye Disorders.pdf', t: 'Common Eye Disorders', d: '14 Common Eye Disorders, assessment and nursing care for clinicals, NCLEX nursing focus.', p: 93, z: '3 MB' },
+    { f: 'ehple-nursing-practice-test-2025.pdf', t: 'EHPLE Nursing Practice Test 2025', d: 'All 200 EHPLE questions with answers and every wrong choice explained. Corrected edition.', p: 101, z: '0.4 MB', free: true },
     { f: 'cardiovascular-disorders.pdf', t: 'Cardiovascular Disorders', d: '40 common cardiovascular disorders, NCLEX nursing guide.', p: 201, z: '1.6 MB' },
     { f: 'respiratory-disorders.pdf', t: 'Respiratory Disorders', d: '40 respiratory disorders: assessment and nursing care for clinicals, exit exams and NCLEX-RN.', p: 195, z: '1.6 MB' },
     { f: 'gastrointestinal-guide.pdf', t: 'Gastrointestinal Master Guide', d: '40 common GI disorders with 205 case-based MCQs. Medical-surgical nursing.', p: 150, z: '2.1 MB' },
