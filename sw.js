@@ -1,4 +1,4 @@
-const C = 'neh-v37';
+const C = 'neh-v38';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'extras.js', 'questions.js', 'manifest.webmanifest', 'icon.svg','hero-bg.jpg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
