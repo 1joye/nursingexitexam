@@ -315,7 +315,7 @@
 
   /* ---------- reading material ---------- */
   const MATERIALS = [
-    { f: 'Common Eye Disorders.pdf', t: 'Common Eye Disorders', d: '14 Common Eye Disorders, NCLEX nursing focus.', p: 93, z: '3 MB', free: true },
+    { f: 'Common Eye Disorders.pdf', t: 'Common Eye Disorders', d: '14 Common Eye Disorders, assessment and nursing care for clinicals, NCLEX nursing focus.', p: 93, z: '3 MB', free: true },
     { f: 'cardiovascular-disorders.pdf', t: 'Cardiovascular Disorders', d: '40 common cardiovascular disorders, NCLEX nursing guide.', p: 201, z: '1.6 MB' },
     { f: 'respiratory-disorders.pdf', t: 'Respiratory Disorders', d: '40 respiratory disorders: assessment and nursing care for clinicals, exit exams and NCLEX-RN.', p: 195, z: '1.6 MB' },
     { f: 'gastrointestinal-guide.pdf', t: 'Gastrointestinal Master Guide', d: '40 common GI disorders with 205 case-based MCQs. Medical-surgical nursing.', p: 150, z: '2.1 MB' },
