@@ -84,3 +84,21 @@
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) close(); });
 })();
+
+/* custom confirm pop-up */
+window.ask = function (o, yes) {
+  const d = document.createElement('dialog');
+  d.className = 'ask' + (o.danger ? ' danger' : '');
+  d.setAttribute('aria-labelledby', 'askTitle');
+  d.innerHTML = '<div class="ask-ic" aria-hidden="true"></div><h3 id="askTitle"></h3><p></p><div class="ask-row"><button type="button" class="ask-no"></button><button type="button" class="ask-yes"></button></div>';
+  const q = x => d.querySelector(x);
+  q('.ask-ic').textContent = o.icon; q('h3').textContent = o.title; q('p').textContent = o.text;
+  q('.ask-no').textContent = o.cancel; q('.ask-yes').textContent = o.ok;
+  const shut = () => { removeEventListener('hashchange', shut); d.close(); d.remove(); };
+  q('.ask-no').onclick = shut;
+  q('.ask-yes').onclick = () => { shut(); yes(); };
+  d.onclick = e => { if (e.target === d) shut(); };
+  d.oncancel = e => { e.preventDefault(); shut(); };
+  addEventListener('hashchange', shut);
+  document.body.appendChild(d); d.showModal(); q('.ask-no').focus();
+};
