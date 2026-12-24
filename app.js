@@ -2,10 +2,11 @@
   const $ = (s) => document.querySelector(s);
   const app = $('#app');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const YEARS = [2015, 2016, 2017, 2018, 2025, 'COC'];
-  const lbl = (y) => (y === 2025 ? 'EHPLE 2025' : y === 'COC' ? 'COC Licensure' : String(y));
-  const yKey = (y) => (y === 'COC' ? 'coc' : String(y));
-  const ACC = { 2015: '#0e6b4d', 2016: '#2f7fb8', 2017: '#8a4fb0', 2018: '#d2691e', 2025: '#12858f', COC: '#b8325a' };
+  const YEARS = [2015, 2016, 2017, 2018, 2025, 'COC', 'MID', 'SURG', 'ECCN', 'PCHN', 'PSY'];
+  const DEPT = { MID: 'Midwifery', SURG: 'Surgical Nursing', ECCN: 'Emergency & Critical Care', PCHN: 'Pediatrics & Child Health', PSY: 'Psychiatric Nursing' };
+  const lbl = (y) => DEPT[y] || (y === 2025 ? 'EHPLE 2025' : y === 'COC' ? 'COC Licensure' : String(y));
+  const yKey = (y) => (DEPT[y] ? 'd' + y : y === 'COC' ? 'coc' : String(y));
+  const ACC = { 2015: '#0e6b4d', 2016: '#2f7fb8', 2017: '#8a4fb0', 2018: '#d2691e', 2025: '#12858f', COC: '#b8325a', MID: '#c2417c', SURG: '#1d6fb8', ECCN: '#c5221f', PCHN: '#b45309', PSY: '#6d28d9' };
   const byN = {};
   QUESTIONS.forEach((q) => (byN[q.n] = q));
   const usable = (q) => q.q && q.a && q.opts.length >= 2;
@@ -75,7 +76,7 @@
     }
     if (reveal && window.NEH_CONFIG && window.NEH_CONFIG.aiUrl) extra += `<p class="ai-row"><button type="button" class="btn ghost ai-ask" data-ai="${q.n}">Ask AI about this question</button></p>`;
     if (o.locked && !reveal) extra += gate('Your ' + CFG.free + ' free questions are used');
-    const lab = `Q${q.n} · ${lbl(q.y)}${q.s ? ' · ' + q.s : ''}`;
+    const lab = `Q${q.no || q.n} · ${lbl(q.y)}${q.s ? ' · ' + q.s : ''}`;
     return `<article class="q" style="--acc:${ACC[q.y]}"><div class="meta">${esc(lab)}${reveal ? badge(q) : ''}</div><div class="stem">${esc(q.q || 'Question text missing')}</div>${opts}${extra}</article>`;
   }
 
@@ -125,7 +126,7 @@
     const sq = pool.find((x) => x.y === 2018 && x.opts.length === 4 && x.q.length < 130) || pool[0];
     const shown = allTopics ? TOPICS : TOPICS.slice(0, 8);
     const feats = [
-      ['✅', 'Every option explained', 'See why the right answer is right and why each wrong choice is wrong.'],
+      ['✅', 'Department EHPLE practice tests', 'See why the right answer is right and why each wrong choice is wrong.'],
       ['📝', 'Real exit exam questions', `${N} questions from the 2015 to 2018 exit exams, the EHPLE 2025 practice test and the COC licensure exams.`],
       ['⏱️', 'Timed mock exams', 'Practise under exam conditions with 25, 50 or 100 random questions.'],
       ['📚', 'Study guides', `${MATERIALS.length} PDF guides on cardiovascular, respiratory, GI, mental health and more.`],
@@ -147,7 +148,7 @@
       <section class="lp-sec"><h2>Everything you need to prepare</h2><div class="feats">${feats.map(([i, t, d]) => `<div class="feat"><span class="fi">${i}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></section>
       <section class="lp-sec"><h2>Choose an exam</h2><div class="years">${YEARS.map((y) => {
         const qs = QUESTIONS.filter((x) => x.y === y), d = qs.filter((x) => S.a[x.n]), c = d.filter((x) => S.a[x.n].ok).length;
-        return `<a class="year" href="#/practice/${yKey(y)}" style="--acc:${ACC[y]}">${ring(pct(d.length, qs.length), 52, ACC[y])}<b class="${y === 2025 || y === 'COC' ? 'long' : ''}">${lbl(y)}</b><span>${qs.length} questions</span><small>${d.length ? d.length + ' answered · ' + pct(c, d.length) + '% correct' : 'Not started'}</small></a>`;
+        return `<a class="year" href="#/practice/${yKey(y)}" style="--acc:${ACC[y]}">${ring(pct(d.length, qs.length), 52, ACC[y])}<b class="${y === 2025 || y === 'COC' || DEPT[y] ? 'long' : ''}">${lbl(y)}</b><span>${qs.length} questions</span><small>${d.length ? d.length + ' answered · ' + pct(c, d.length) + '% correct' : 'Not started'}</small></a>`;
       }).join('')}</div></section>
       <section class="lp-sec"><h2>EHPLE 2025 by topic</h2><div class="topics">${shown.map((t) => {
         const i = tIdx(t), qs = QUESTIONS.filter((x) => x.y === 2025 && x.s === t), d = qs.filter((x) => S.a[x.n]).length;
@@ -170,6 +171,7 @@
     if (f === 'missed') return QUESTIONS.filter((q) => S.a[q.n] && !S.a[q.n].ok);
     if (f === 'new') return QUESTIONS.filter((q) => !S.a[q.n]);
     if (/^t\d+$/.test(f)) return QUESTIONS.filter((q) => q.y === 2025 && q.s === TOPICS[+f.slice(1)]);
+    if (/^d[A-Z]+$/.test(f)) return QUESTIONS.filter((q) => q.y === f.slice(1));
     if (f === 'coc') return QUESTIONS.filter((q) => q.y === 'COC');
     if (/^c\d+$/.test(f)) return QUESTIONS.filter((q) => q.y === 'COC' && q.s === COC_PARTS[+f.slice(1)]);
     if (/^\d{4}$/.test(f)) return QUESTIONS.filter((q) => q.y === +f);
@@ -291,7 +293,7 @@
     const st = stats();
     const rows = YEARS.map((y) => {
       const qs = QUESTIONS.filter((q) => q.y === y), d = qs.filter((q) => S.a[q.n]), c = d.filter((q) => S.a[q.n].ok).length;
-      return `<div class="stat" style="--acc:${ACC[y]}"><b>${y === 2025 ? 'EHPLE 2025 practice test' : y === 'COC' ? 'COC licensure exam' : y + ' exam'}</b><span>${d.length} / ${qs.length} answered</span>
+      return `<div class="stat" style="--acc:${ACC[y]}"><b>${y === 2025 ? 'EHPLE 2025 practice test' : y === 'COC' ? 'COC licensure exam' : DEPT[y] ? DEPT[y] + ' EHPLE' : y + ' exam'}</b><span>${d.length} / ${qs.length} answered</span>
         <small>${d.length ? pct(c, d.length) + '% correct' : 'Not started'}</small><span></span>
         <div class="bar" style="grid-column:1/-1"><i style="width:${pct(d.length, qs.length)}%"></i></div></div>`;
     }).join('');
@@ -315,7 +317,7 @@
 
   /* ---------- reading material ---------- */
   const MATERIALS = [
-    { f: 'ehple-nursing-practice-test-2025.pdf', t: 'EHPLE Nursing Practice Test 2025', d: 'All 200 EHPLE questions with answers and every wrong choice explained. Corrected edition.', p: 101, z: '0.4 MB', free: true },
+    { f: 'Common Eye Disorders.pdf', t: 'Common Eye Disorders, NCLEX Study Guide', d: '14 Common Eye Disorders, NCLEX Study Guide.', p: 94, z: '3 MB' },
     { f: 'cardiovascular-disorders.pdf', t: 'Cardiovascular Disorders', d: '40 common cardiovascular disorders, NCLEX nursing guide.', p: 201, z: '1.6 MB' },
     { f: 'respiratory-disorders.pdf', t: 'Respiratory Disorders', d: '40 respiratory disorders: assessment and nursing care for clinicals, exit exams and NCLEX-RN.', p: 195, z: '1.6 MB' },
     { f: 'gastrointestinal-guide.pdf', t: 'Gastrointestinal Master Guide', d: '40 common GI disorders with 205 case-based MCQs. Medical-surgical nursing.', p: 150, z: '2.1 MB' },
