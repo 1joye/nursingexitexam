@@ -317,10 +317,10 @@
 
   /* ---------- reading material ---------- */
   const MATERIALS = [
-    { f: 'Common Eye Disorders.pdf', t: 'Common Eye Disorders', d: 'Common Eye Disorders, NCLEX Focus.', p: 94, z: '3 MB' },
+    { f: 'Common Eye Disorders.pdf', t: 'Common Eye Disorders', d: 'Common Eye Disorders, NCLEX Focus.', p: 93, z: '3 MB' },
     { f: 'cardiovascular-disorders.pdf', t: 'Cardiovascular Disorders', d: '40 common cardiovascular disorders, NCLEX nursing guide.', p: 201, z: '1.6 MB' },
     { f: 'respiratory-disorders.pdf', t: 'Respiratory Disorders', d: '40 respiratory disorders: assessment and nursing care for clinicals, exit exams and NCLEX-RN.', p: 195, z: '1.6 MB' },
-    { f: 'gastrointestinal-guide.pdf', t: 'Gastrointestinal Master Guide', d: '40 common GI disorders with 205 case-based MCQs. Medical-surgical nursing.', p: 150, z: '2.1 MB' },
+    { f: 'gastrointestinal-guide.pdf', t: 'Gastrointestinal Disorders', d: '40 common GI disorders with 205 case-based MCQs. Medical-surgical nursing.', p: 150, z: '2.1 MB' },
     { f: 'genitourinary-disorders.pdf', t: 'Genitourinary Tract Disorders', d: 'Comprehensive nursing guide to genitourinary disorders, NCLEX focus.', p: 136, z: '7.7 MB' },
     { f: 'nclex-gold.pdf', t: 'NCLEX Gold Tips', d: 'Comprehensive nursing short and memorizable golden tips, NCLEX focus.', p: 136, z: '1.97 MB' },
     { f: 'mental-health-disorders.pdf', t: 'Mental Health Nursing', d: '40 psychiatric disorders made easy, with NCLEX and DSM-5 focus.', p: 326, z: '0.9 MB' },
