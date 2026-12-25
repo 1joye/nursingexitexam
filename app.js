@@ -126,7 +126,7 @@
     const sq = pool.find((x) => x.y === 2018 && x.opts.length === 4 && x.q.length < 130) || pool[0];
     const shown = allTopics ? TOPICS : TOPICS.slice(0, 8);
     const feats = [
-      ['✅', 'Department EHPLE practice tests', 'See why the right answer is right and why each wrong choice is wrong.'],
+      ['✅', 'EHPLE practice tests', 'See why the right answer is right and why each wrong choice is wrong.'],
       ['📝', 'Real exit exam questions', `${N} questions from the 2015 to 2018 exit exams, the EHPLE 2025 practice test and the COC licensure exams.`],
       ['⏱️', 'Timed mock exams', 'Practise under exam conditions with 25, 50 or 100 random questions.'],
       ['📚', 'Study guides', `${MATERIALS.length} PDF guides on cardiovascular, respiratory, GI, mental health and more.`],
