@@ -126,7 +126,7 @@
     const sq = pool.find((x) => x.y === 2018 && x.opts.length === 4 && x.q.length < 130) || pool[0];
     const shown = allTopics ? TOPICS : TOPICS.slice(0, 8);
     const feats = [
-      ['✅', 'EHPLE practice tests', 'See why the right answer is right and why each wrong choice is wrong.'],
+      ['✅', 'Department EHPLE practice tests', 'See why the right answer is right and why each wrong choice is wrong.'],
       ['📝', 'Real exit exam questions', `${N} questions from the 2015 to 2018 exit exams, the EHPLE 2025 practice test and the COC licensure exams.`],
       ['⏱️', 'Timed mock exams', 'Practise under exam conditions with 25, 50 or 100 random questions.'],
       ['📚', 'Study guides', `${MATERIALS.length} PDF guides on cardiovascular, respiratory, GI, mental health and more.`],
@@ -204,6 +204,8 @@
       const a = S.a[x.n];
       return `<button data-i="${i}" title="Q${i + 1}${x.s ? ' · ' + esc(x.s) : ' · ' + lbl(x.y)}" class="${i === P.i ? 'cur ' : ''}${a ? (a.ok ? 'ok' : 'bad') : ''}" aria-label="Question ${i + 1}">${i + 1}</button>`;
     }).join('');
+    const isSet = isYear || /^d[A-Z]+$/.test(f);
+    const endBox = isSet && done === P.list.length ? `<section class="gate"><h3>Exam completed</h3><p>You scored ${okc} of ${done} (${pct(okc, done)}%). Restarting clears your answers for this part only.</p><div class="row" style="justify-content:center"><button type="button" class="btn" id="restart">Restart the exam</button><button type="button" class="btn ghost" id="closeExam">Close</button></div></section>` : '';
     app.innerHTML = `
       <div class="chips" style="margin-top:14px">${chips}</div>${topicSel}${cocSel}
       <p style="margin:0 0 10px">${meter()}</p>
@@ -211,12 +213,15 @@
       <div class="row sp" style="margin:12px 0 10px"><b>Question ${P.i + 1} of ${P.list.length}</b>
         <button class="chip ${S.m.includes(q.n) ? 'on' : ''}" id="mark">${S.m.includes(q.n) ? '★ Bookmarked' : '☆ Bookmark'}</button></div>
       ${card(q, { picked: r && r.p, reveal: !!r, locked: locked() && !r })}
+      ${endBox}
       <div class="row sp stick" style="margin-top:14px">
         <button class="btn ghost" id="prev" ${P.i === 0 ? 'disabled' : ''}>Previous</button>
         <button class="btn" id="next" ${P.i === P.list.length - 1 ? 'disabled' : ''}>Next</button></div>
       <div class="nav" id="grid">${grid}</div>`;
     $('#prev').onclick = () => { P.i--; render(); scrollTo(0, 0); };
     $('#next').onclick = () => { P.i++; render(); scrollTo(0, 0); };
+    if ($('#restart')) $('#restart').onclick = () => { P.list.forEach((x) => { delete S.a[x.n]; }); save(); P.i = 0; render(); scrollTo(0, 0); };
+    if ($('#closeExam')) $('#closeExam').onclick = () => { P = null; location.hash = '#/home'; scrollTo(0, 0); };
     $('#mark').onclick = () => { const k = S.m.indexOf(q.n); k < 0 ? S.m.push(q.n) : S.m.splice(k, 1); save(); render(); };
     $('#grid').onclick = (e) => { const b = e.target.closest('button'); if (b) { P.i = +b.dataset.i; render(); scrollTo(0, 0); } };
     if ($('#cocSel')) $('#cocSel').onchange = (e) => { location.hash = '#/practice/' + e.target.value; };
@@ -282,11 +287,13 @@
       return `<div class="brk"><span>${esc(k)}</span><b>${v.ok}/${v.n}</b><div class="bar ${x < 50 ? 'low' : ''}"><i style="width:${x}%"></i></div></div>`;
     }).join('');
     app.innerHTML = `<section class="hero panel result">${ring(p, 150)}<div><h1 style="margin:0 0 6px">${ok} of ${n} correct</h1><p class="lede" style="margin:0">${msg}</p>
-      <div class="row" style="margin-top:14px"><button class="btn light" id="again">New mock exam</button><a class="btn ghost-w" href="#/practice/missed">Practise missed</a></div></div></section>
+      <div class="row" style="margin-top:14px"><button class="btn light" id="restart">Restart the exam</button><button class="btn light" id="again">New mock exam</button><button class="btn light" id="closeExam">Close</button><a class="btn ghost-w" href="#/practice/missed">Practise missed</a></div></div></section>
       <section class="sec"><h2>Results by ${Object.keys(g).some((k) => TOPICS.includes(k)) ? 'topic and exam' : 'exam'}</h2><p style="color:var(--muted);margin-top:-4px">Weakest first.</p>${rows}</section>
       ${wrong.length ? '<h2>Review what you missed</h2>' : ''}
       ${wrong.map((q) => `<div style="margin:18px 0">${card(q, { picked: M.ans[q.n], reveal: true })}</div>`).join('')}`;
     $('#again').onclick = () => { M = null; render(); };
+    $('#restart').onclick = () => { M = { list: M.list, i: 0, ans: {}, end: Date.now() + M.list.length * 14000, done: false }; M.t = setInterval(tick, 1000); render(); scrollTo(0, 0); };
+    $('#closeExam').onclick = () => { M = null; location.hash = '#/home'; scrollTo(0, 0); };
   }
 
   function progress() {
@@ -317,10 +324,10 @@
 
   /* ---------- reading material ---------- */
   const MATERIALS = [
-    { f: 'Common Eye Disorders.pdf', t: 'Common Eye Disorders', d: 'Common Eye Disorders, NCLEX Focus.', p: 93, z: '3 MB' },
+    { f: 'ehple-nursing-practice-test-2025.pdf', t: 'EHPLE Nursing Practice Test 2025', d: 'All 200 EHPLE questions with answers and every wrong choice explained. Corrected edition.', p: 101, z: '0.4 MB', free: true },
     { f: 'cardiovascular-disorders.pdf', t: 'Cardiovascular Disorders', d: '40 common cardiovascular disorders, NCLEX nursing guide.', p: 201, z: '1.6 MB' },
     { f: 'respiratory-disorders.pdf', t: 'Respiratory Disorders', d: '40 respiratory disorders: assessment and nursing care for clinicals, exit exams and NCLEX-RN.', p: 195, z: '1.6 MB' },
-    { f: 'gastrointestinal-guide.pdf', t: 'Gastrointestinal Disorders', d: '40 common GI disorders with 205 case-based MCQs. Medical-surgical nursing.', p: 150, z: '2.1 MB' },
+    { f: 'gastrointestinal-guide.pdf', t: 'Gastrointestinal Master Guide', d: '40 common GI disorders with 205 case-based MCQs. Medical-surgical nursing.', p: 150, z: '2.1 MB' },
     { f: 'genitourinary-disorders.pdf', t: 'Genitourinary Tract Disorders', d: 'Comprehensive nursing guide to genitourinary disorders, NCLEX focus.', p: 136, z: '7.7 MB' },
     { f: 'nclex-gold.pdf', t: 'NCLEX Gold Tips', d: 'Comprehensive nursing short and memorizable golden tips, NCLEX focus.', p: 136, z: '1.97 MB' },
     { f: 'mental-health-disorders.pdf', t: 'Mental Health Nursing', d: '40 psychiatric disorders made easy, with NCLEX and DSM-5 focus.', p: 326, z: '0.9 MB' },
