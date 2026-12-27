@@ -34,9 +34,9 @@
   let S = { a: {}, m: [] };
   try { S = Object.assign(S, JSON.parse(localStorage.getItem('nsh1') || '{}')); } catch (e) {}
   const save = () => { try { localStorage.setItem('nsh1', JSON.stringify(S)); } catch (e) {} };
-  let G = { used: Object.keys(S.a).length, sub: false, pend: 0, left: false };
-  try { G = Object.assign(G, JSON.parse(localStorage.getItem('nsh-gate') || '{}')); } catch (e) {}
-  const saveG = () => { try { localStorage.setItem('nsh-gate', JSON.stringify(G)); } catch (e) {} };
+  let G = { used: 0, sub: false, pend: 0, left: false };
+  try { G = Object.assign(G, JSON.parse(localStorage.getItem('nsh-gate-2') || '{}')); } catch (e) {}
+  const saveG = () => { try { localStorage.setItem('nsh-gate-2', JSON.stringify(G)); } catch (e) {} };
   const left = () => Math.max(0, CFG.free - G.used);
   const locked = () => !G.sub && left() === 0;
 
