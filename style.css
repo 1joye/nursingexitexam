@@ -512,3 +512,4 @@ dialog.ask::backdrop{background:rgba(4,30,22,.6);-webkit-backdrop-filter:blur(6p
 :root[data-theme="dark"] dialog.ask{background:#13221c;color:#eef6f2}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) dialog.ask{background:#13221c;color:#eef6f2}}
 @media (prefers-reduced-motion:reduce){dialog.ask{animation:none}.ask-row button:hover{transform:none}}
+.link-card.yt-card{--brand:#e62117}
