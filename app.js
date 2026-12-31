@@ -2,11 +2,13 @@
   const $ = (s) => document.querySelector(s);
   const app = $('#app');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const YEARS = [2015, 2016, 2017, 2018, 2025, 'COC', 'MID', 'SURG', 'ECCN', 'PCHN', 'PSY'];
-  const DEPT = { MID: 'Midwifery', SURG: 'Surgical Nursing', ECCN: 'Emergency & Critical Care', PCHN: 'Pediatrics & Child Health', PSY: 'Psychiatric Nursing' };
+  const YEARS = [2015, 2016, 2017, 2018, 2025, 'COC', 'MID', 'SURG', 'ECCN', 'PCHN', 'PSY', 'PEDEX', 'PEDCOC', 'MIDCOC', 'MIDEX'];
+  const DEPT = { MID: 'Midwifery EHPLE', SURG: 'Surgical Nursing EHPLE', ECCN: 'Emergency & Critical Care EHPLE', PCHN: 'Pediatrics & Child Health EHPLE', PSY: 'Psychiatric Nursing EHPLE', PEDEX: 'Pediatric Exit Exam', PEDCOC: 'Pediatric COC Exam', MIDCOC: 'Midwifery COC Exam', MIDEX: 'Midwifery Exit Exam' };
+  const MIDS = ['MID', 'MIDCOC', 'MIDEX'];
+  const PEDS = ['PCHN', 'PEDEX', 'PEDCOC'];
   const lbl = (y) => DEPT[y] || (y === 2025 ? 'EHPLE 2025' : y === 'COC' ? 'COC Licensure' : String(y));
   const yKey = (y) => (DEPT[y] ? 'd' + y : y === 'COC' ? 'coc' : String(y));
-  const ACC = { 2015: '#0e6b4d', 2016: '#2f7fb8', 2017: '#8a4fb0', 2018: '#d2691e', 2025: '#12858f', COC: '#b8325a', MID: '#c2417c', SURG: '#1d6fb8', ECCN: '#c5221f', PCHN: '#b45309', PSY: '#6d28d9' };
+  const ACC = { 2015: '#0e6b4d', 2016: '#2f7fb8', 2017: '#8a4fb0', 2018: '#d2691e', 2025: '#12858f', COC: '#b8325a', MID: '#c2417c', SURG: '#1d6fb8', ECCN: '#c5221f', PCHN: '#b45309', PSY: '#6d28d9', PEDEX: '#b45309', PEDCOC: '#a16207', MIDCOC: '#be185d', MIDEX: '#9d174d' };
   const byN = {};
   QUESTIONS.forEach((q) => (byN[q.n] = q));
   const usable = (q) => q.q && q.a && q.opts.length >= 2;
@@ -126,7 +128,7 @@
     const sq = pool.find((x) => x.y === 2018 && x.opts.length === 4 && x.q.length < 130) || pool[0];
     const shown = allTopics ? TOPICS : TOPICS.slice(0, 8);
     const feats = [
-      ['✅', 'EHPLE practice tests', 'See why the right answer is right and why each wrong choice is wrong.'],
+      ['✅', 'Department EHPLE practice tests', 'See why the right answer is right and why each wrong choice is wrong.'],
       ['📝', 'Real exit exam questions', `${N} questions from the 2015 to 2018 exit exams, the EHPLE 2025 practice test and the COC licensure exams.`],
       ['⏱️', 'Timed mock exams', 'Practise under exam conditions with 25, 50 or 100 random questions.'],
       ['📚', 'Study guides', `${MATERIALS.length} PDF guides on cardiovascular, respiratory, GI, mental health and more.`],
@@ -146,7 +148,7 @@
       </div></section>
       <section class="lp-stats"><div><b>${N}</b><span>questions</span></div><div><b>${YEARS.length}</b><span>exam sets</span></div><div><b>${TOPICS.length}</b><span>EHPLE topics</span></div><div><b>${MATERIALS.length}</b><span>study guides</span></div></section>
       <section class="lp-sec"><h2>Everything you need to prepare</h2><div class="feats">${feats.map(([i, t, d]) => `<div class="feat"><span class="fi">${i}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></section>
-      ${[['Comprehensive Nursing', YEARS.filter((y) => !DEPT[y])], ['Other departments', YEARS.filter((y) => DEPT[y])]].map(([h, ys]) => `<section class="lp-sec"><h2>${h}</h2><div class="years">${ys.map((y) => {
+      ${[['Comprehensive Nursing', YEARS.filter((y) => !DEPT[y])], ['Midwifery', MIDS], ['Pediatrics & Child Health', PEDS], ['Other departments', YEARS.filter((y) => DEPT[y] && !PEDS.includes(y) && !MIDS.includes(y))]].map(([h, ys]) => `<section class="lp-sec"><h2>${h}</h2><div class="years">${ys.map((y) => {
         const qs = QUESTIONS.filter((x) => x.y === y), d = qs.filter((x) => S.a[x.n]), c = d.filter((x) => S.a[x.n].ok).length;
         return `<a class="year" href="#/practice/${yKey(y)}" style="--acc:${ACC[y]}">${ring(pct(d.length, qs.length), 52, ACC[y])}<b class="${y === 2025 || y === 'COC' || DEPT[y] ? 'long' : ''}">${lbl(y)}</b><span>${qs.length} questions</span><small>${d.length ? d.length + ' answered · ' + pct(c, d.length) + '% correct' : 'Not started'}</small></a>`;
       }).join('')}</div></section>`).join('')}
@@ -300,7 +302,7 @@
     const st = stats();
     const rows = YEARS.map((y) => {
       const qs = QUESTIONS.filter((q) => q.y === y), d = qs.filter((q) => S.a[q.n]), c = d.filter((q) => S.a[q.n].ok).length;
-      return `<div class="stat" style="--acc:${ACC[y]}"><b>${y === 2025 ? 'EHPLE 2025 practice test' : y === 'COC' ? 'COC licensure exam' : DEPT[y] ? DEPT[y] + ' EHPLE' : y + ' exam'}</b><span>${d.length} / ${qs.length} answered</span>
+      return `<div class="stat" style="--acc:${ACC[y]}"><b>${y === 2025 ? 'EHPLE 2025 practice test' : y === 'COC' ? 'COC licensure exam' : DEPT[y] ? DEPT[y] : y + ' exam'}</b><span>${d.length} / ${qs.length} answered</span>
         <small>${d.length ? pct(c, d.length) + '% correct' : 'Not started'}</small><span></span>
         <div class="bar" style="grid-column:1/-1"><i style="width:${pct(d.length, qs.length)}%"></i></div></div>`;
     }).join('');
