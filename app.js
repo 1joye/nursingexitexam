@@ -2,13 +2,14 @@
   const $ = (s) => document.querySelector(s);
   const app = $('#app');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const YEARS = [2015, 2016, 2017, 2018, 2025, 'COC', 'MID', 'SURG', 'ECCN', 'PCHN', 'PSY', 'PEDEX', 'PEDCOC', 'MIDCOC', 'MIDEX'];
-  const DEPT = { MID: 'Midwifery EHPLE', SURG: 'Surgical Nursing EHPLE', ECCN: 'Emergency & Critical Care EHPLE', PCHN: 'Pediatrics & Child Health EHPLE', PSY: 'Psychiatric Nursing EHPLE', PEDEX: 'Pediatric Exit Exam', PEDCOC: 'Pediatric COC Exam', MIDCOC: 'Midwifery COC Exam', MIDEX: 'Midwifery Exit Exam' };
+  const YEARS = [2015, 2016, 2017, 2018, 2025, 'COC', 'MID', 'SURG', 'ECCN', 'PCHN', 'PSY', 'PEDEX', 'PEDCOC', 'MIDCOC', 'MIDEX', 'ECEX'];
+  const DEPT = { MID: 'Midwifery EHPLE', SURG: 'Surgical Nursing EHPLE', ECCN: 'Emergency & Critical Care Nursing EHPLE', PCHN: 'Pediatrics & Child Health EHPLE', PSY: 'Psychiatric Nursing EHPLE', PEDEX: 'Pediatric Exit Exam', PEDCOC: 'Pediatric COC Exam', MIDCOC: 'Midwifery COC Exam', MIDEX: 'Midwifery Exit Exam', ECEX: 'Emergency & Critical Care Nursing Exit Exam' };
+  const EMER = ['ECCN', 'ECEX'];
   const MIDS = ['MID', 'MIDCOC', 'MIDEX'];
   const PEDS = ['PCHN', 'PEDEX', 'PEDCOC'];
   const lbl = (y) => DEPT[y] || (y === 2025 ? 'EHPLE 2025' : y === 'COC' ? 'COC Licensure' : String(y));
   const yKey = (y) => (DEPT[y] ? 'd' + y : y === 'COC' ? 'coc' : String(y));
-  const ACC = { 2015: '#0e6b4d', 2016: '#2f7fb8', 2017: '#8a4fb0', 2018: '#d2691e', 2025: '#12858f', COC: '#b8325a', MID: '#c2417c', SURG: '#1d6fb8', ECCN: '#c5221f', PCHN: '#b45309', PSY: '#6d28d9', PEDEX: '#b45309', PEDCOC: '#a16207', MIDCOC: '#be185d', MIDEX: '#9d174d' };
+  const ACC = { 2015: '#0e6b4d', 2016: '#2f7fb8', 2017: '#8a4fb0', 2018: '#d2691e', 2025: '#12858f', COC: '#b8325a', MID: '#c2417c', SURG: '#1d6fb8', ECCN: '#c5221f', PCHN: '#b45309', PSY: '#6d28d9', PEDEX: '#b45309', PEDCOC: '#a16207', MIDCOC: '#be185d', MIDEX: '#9d174d', ECEX: '#b91c1c' };
   const byN = {};
   QUESTIONS.forEach((q) => (byN[q.n] = q));
   const usable = (q) => q.q && q.a && q.opts.length >= 2;
@@ -128,7 +129,7 @@
     const sq = pool.find((x) => x.y === 2018 && x.opts.length === 4 && x.q.length < 130) || pool[0];
     const shown = allTopics ? TOPICS : TOPICS.slice(0, 8);
     const feats = [
-      ['✅', 'Department EHPLE practice tests', 'See why the right answer is right and why each wrong choice is wrong.'],
+      ['✅', 'EHPLE practice tests', 'See why the right answer is right and why each wrong choice is wrong.'],
       ['📝', 'Real exit exam questions', `${N} questions from the 2015 to 2018 exit exams, the EHPLE 2025 practice test and the COC licensure exams.`],
       ['⏱️', 'Timed mock exams', 'Practise under exam conditions with 25, 50 or 100 random questions.'],
       ['📚', 'Study guides', `${MATERIALS.length} PDF guides on cardiovascular, respiratory, GI, mental health and more.`],
@@ -148,7 +149,7 @@
       </div></section>
       <section class="lp-stats"><div><b>${N}</b><span>questions</span></div><div><b>${YEARS.length}</b><span>exam sets</span></div><div><b>${TOPICS.length}</b><span>EHPLE topics</span></div><div><b>${MATERIALS.length}</b><span>study guides</span></div></section>
       <section class="lp-sec"><h2>Everything you need to prepare</h2><div class="feats">${feats.map(([i, t, d]) => `<div class="feat"><span class="fi">${i}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></section>
-      ${[['Comprehensive Nursing', YEARS.filter((y) => !DEPT[y])], ['Midwifery', MIDS], ['Pediatrics & Child Health', PEDS], ['Other departments', YEARS.filter((y) => DEPT[y] && !PEDS.includes(y) && !MIDS.includes(y))]].map(([h, ys]) => `<section class="lp-sec"><h2>${h}</h2><div class="years">${ys.map((y) => {
+      ${[['Comprehensive Nursing', YEARS.filter((y) => !DEPT[y])], ['Midwifery', MIDS], ['Pediatrics & Child Health', PEDS], ['Emergency & Critical Care Nursing', EMER], ['Other departments', YEARS.filter((y) => DEPT[y] && !PEDS.includes(y) && !MIDS.includes(y) && !EMER.includes(y))]].map(([h, ys]) => `<section class="lp-sec"><h2>${h}</h2><div class="years">${ys.map((y) => {
         const qs = QUESTIONS.filter((x) => x.y === y), d = qs.filter((x) => S.a[x.n]), c = d.filter((x) => S.a[x.n].ok).length;
         return `<a class="year" href="#/practice/${yKey(y)}" style="--acc:${ACC[y]}">${ring(pct(d.length, qs.length), 52, ACC[y])}<b class="${y === 2025 || y === 'COC' || DEPT[y] ? 'long' : ''}">${lbl(y)}</b><span>${qs.length} questions</span><small>${d.length ? d.length + ' answered · ' + pct(c, d.length) + '% correct' : 'Not started'}</small></a>`;
       }).join('')}</div></section>`).join('')}
@@ -156,10 +157,7 @@
         const i = tIdx(t), qs = QUESTIONS.filter((x) => x.y === 2025 && x.s === t), d = qs.filter((x) => S.a[x.n]).length;
         return `<a class="topic" href="#/practice/t${i}"><span class="ti">${icon(t)}</span><span class="tn">${esc(t)}</span><small>${qs.length} questions${d ? ' · ' + d + ' done' : ''}</small><div class="bar"><i style="width:${pct(d, qs.length)}%"></i></div></a>`;
       }).join('')}</div><p style="margin-top:14px"><button class="btn ghost" id="moreTopics">${allTopics ? 'Show fewer topics' : 'Show all ' + TOPICS.length + ' topics'}</button></p></section>
-      <section class="lp-sec"><h2>COC licensure exam by part</h2><div class="topics">${COC_PARTS.map((t, i) => {
-        const qs = QUESTIONS.filter((x) => x.y === 'COC' && x.s === t), d = qs.filter((x) => S.a[x.n]).length;
-        return `<a class="topic" href="#/practice/c${i}"><span class="ti">${cocIcon(t)}</span><span class="tn">${esc(t)}</span><small>${qs.length} questions${d ? ' · ' + d + ' done' : ''}</small><div class="bar"><i style="width:${pct(d, qs.length)}%"></i></div></a>`;
-      }).join('')}</div></section>
+      
       <section class="lp-sec"><h2>How access works</h2><ol class="steps">
         <li><b>Try ${CFG.free} questions free</b><span>Answer them with full explanations. No account needed.</span></li>
         <li><b>Subscribe on YouTube</b><span>Subscribe YouTube channel to continue for free.</span></li>
